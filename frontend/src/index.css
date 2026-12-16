@@ -206,6 +206,12 @@ select, input, textarea {
     margin-top: 20px;
 }
 
+.login-card .secondary-button {
+    background: transparent;
+    color: #4f46e5;
+    border: 1px solid #4f46e5;
+}
+
 /* Modal */
 
 .modal-overlay {

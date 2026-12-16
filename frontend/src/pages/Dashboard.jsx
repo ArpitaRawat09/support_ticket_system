@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 import TicketTable from "../components/Tickettable";
 import CreateTicket from "../components/Createticket";
 
-import api from "../services/api";
+import api from "../service/api";
 
 const Dashboard = () => {
 

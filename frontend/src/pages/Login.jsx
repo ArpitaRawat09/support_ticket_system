@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import api from "../services/api";
+import api from "../service/api";
 
 const Login = () => {
 
     const navigate = useNavigate();
-
     const { login } = useAuth();
 
     const [formData, setFormData] = useState({
@@ -98,6 +97,14 @@ const Login = () => {
 
                     {loading ? "Logging in..." : "Login"}
 
+                </button>
+
+                <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => navigate("/register")}
+                >
+                    Create a new account
                 </button>
 
             </form>
