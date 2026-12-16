@@ -65,7 +65,7 @@ const Login = () => {
 
             <form className="login-card" onSubmit={handleSubmit}>
 
-                <h1>Support Desk</h1>
+                <h1>Login</h1>
 
                 <p>Login to manage your support tickets</p>
 

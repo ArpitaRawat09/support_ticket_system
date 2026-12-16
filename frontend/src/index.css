@@ -6,23 +6,28 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #222;
+    background: #101b2a;
+    color: #dce9e8;
 }
 
 /* Navbar */
 
 .navbar {
-    background: #ffffff;
+    background: #f5ebeb;
+    color: #101b2a;
     padding: 18px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.24);
 }
 
 .navbar h2 {
-    color: #4f46e5;
+    color: #18313d;
+}
+
+.navbar button {
+    color: #101b2a;
 }
 
 .nav-right {
@@ -34,8 +39,8 @@ body {
 /* Buttons */
 
 button {
-    background: #4f46e5;
-    color: white;
+    background: #b8ded3;
+    color: #142536;
     border: none;
     padding: 10px 16px;
     border-radius: 6px;
@@ -43,7 +48,7 @@ button {
 }
 
 button:hover {
-    background: #3730a3;
+    background: #9dcbbb;
 }
 
 button:disabled {
@@ -66,7 +71,7 @@ button:disabled {
 
 .dashboard-header p {
     margin-top: 8px;
-    color: #777;
+    color: #9aafba;
 }
 
 /* Stats */
@@ -79,26 +84,26 @@ button:disabled {
 }
 
 .stat-card {
-    background: white;
+    background: #19293a;
     padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
 .stat-card h3 {
-    color: #777;
+    color: #9aafba;
     font-size: 16px;
 }
 
 .stat-card h1 {
     margin-top: 15px;
-    color: #4f46e5;
+    color: #b8ded3;
 }
 
 /* Ticket Section */
 
 .ticket-section {
-    background: white;
+    background: #19293a;
     padding: 25px;
     border-radius: 10px;
 }
@@ -124,11 +129,11 @@ table {
 th, td {
     padding: 15px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #304357;
 }
 
 th {
-    background: #f8f8fc;
+    background: #22364a;
 }
 
 td button {
@@ -138,9 +143,11 @@ td button {
 
 select, input, textarea {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid #3a5267;
     border-radius: 6px;
     outline: none;
+    background: #203448;
+    color: #dce9e8;
 }
 
 /* Priority */
@@ -151,18 +158,18 @@ select, input, textarea {
 }
 
 .low {
-    background: #dcfce7;
-    color: #15803d;
+    background: #244b46;
+    color: #a9dec5;
 }
 
 .medium {
-    background: #fef3c7;
-    color: #b45309;
+    background: #51472f;
+    color: #e6ce91;
 }
 
 .high {
-    background: #fee2e2;
-    color: #dc2626;
+    background: #542f3a;
+    color: #f0a8ae;
 }
 
 /* Login */
@@ -175,21 +182,22 @@ select, input, textarea {
 }
 
 .login-card {
-    background: white;
+    background: #25384e;
     width: 380px;
     padding: 35px;
     border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
 }
 
 .login-card h1 {
-    color: #4f46e5;
+    color: #b8ded3;
     margin-bottom: 10px;
 }
 
 .login-card p {
+    font-size: 12px;
     margin-bottom: 25px;
-    color: #777;
+    color: #9aafba;
 }
 
 .login-card label {
@@ -208,8 +216,8 @@ select, input, textarea {
 
 .login-card .secondary-button {
     background: transparent;
-    color: #4f46e5;
-    border: 1px solid #4f46e5;
+    color: #b8cbd0;
+    border: 1px solid #496276;
 }
 
 /* Modal */
@@ -225,7 +233,7 @@ select, input, textarea {
 }
 
 .modal {
-    background: white;
+    background: #1b2a3b;
     width: 450px;
     max-width: 100%;
     padding: 25px;
@@ -258,7 +266,7 @@ select, input, textarea {
 /* Details */
 
 .details-container {
-    background: white;
+    background: #19293a;
     max-width: 700px;
     margin: 50px auto;
     padding: 30px;
@@ -276,7 +284,7 @@ select, input, textarea {
 /* Error */
 
 .error {
-    color: #dc2626;
+    color: #f0a8ae;
     margin: 12px 0;
 }
 
