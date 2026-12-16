@@ -1,14 +1,10 @@
-import Ticket from "../models/Ticket.js";
-
+import Ticket from "../models/ticketModel.js";
 import mongoose from "mongoose";
-
 
 // CREATE TICKET
 
 export const createTicket = async (req, res) => {
-
     try {
-
         const {
 
             customerName,
@@ -19,21 +15,12 @@ export const createTicket = async (req, res) => {
 
         } = req.body;
 
-        // Validation
+        // Validation for required fields
 
         if (
 
-            !customerName ||
-
-            !customerEmail ||
-
-            !subject ||
-
-            !description ||
-
-            !priority
-
-        ) {
+            !customerName || !customerEmail || !subject || !description || !priority
+) {
 
             return res.status(400).json({
 
