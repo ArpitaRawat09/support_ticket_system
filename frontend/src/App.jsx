@@ -6,7 +6,6 @@ import Dashboard from "./pages/Dashboard";
 import TicketDetails from "./pages/Ticketdetails";
 
 import ProtectedRoute from "./components/ProtectedRoute";
-
 import { AuthProvider } from "./context/AuthContext";
 
 const App = () => {
