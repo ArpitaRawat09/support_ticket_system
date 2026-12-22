@@ -2,6 +2,13 @@ import User from "../models/userModel.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  path: "/",
+};
+
 // REGISTER USER
 
 export const registerUser = async (req, res) => {
@@ -47,10 +54,11 @@ export const registerUser = async (req, res) => {
       { expiresIn: process.env.JWT_EXPIRES_IN || "1d" },
     );
 
+    res.cookie("token", token, authCookieOptions);
+
     return res.status(201).json({
       success: true,
       message: "Registration successful",
-      token,
       user: {
         id: user._id,
         name: user.name,
@@ -122,14 +130,14 @@ export const loginUser = async (req, res) => {
       },
     );
 
+    res.cookie("token", token, authCookieOptions);
+
     // Send response
 
     res.status(200).json({
       success: true,
 
       message: "Login successful",
-
-      token,
 
       user: {
         id: user._id,
@@ -146,4 +154,12 @@ export const loginUser = async (req, res) => {
       message: error.message,
     });
   }
+};
+
+export const logoutUser = (req, res) => {
+  res.clearCookie("token", authCookieOptions);
+  res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
 };

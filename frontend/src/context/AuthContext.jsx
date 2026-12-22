@@ -1,8 +1,13 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import api from "../service/api";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+
+    useEffect(() => {
+        localStorage.removeItem("token");
+    }, []);
 
     const [user, setUser] = useState(() => {
         const savedUser = localStorage.getItem("user");
@@ -11,19 +16,24 @@ export const AuthProvider = ({ children }) => {
 
     const login = (data) => {
 
-        localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
         setUser(data.user);
 
     };
 
-    const logout = () => {
+    const logout = async () => {
 
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        try {
+            await api.post("/auth/logout");
+        } catch (error) {
+            console.error("Unable to clear the authentication cookie", error);
+        } finally {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
 
-        setUser(null);
+            setUser(null);
+        }
 
     };
 

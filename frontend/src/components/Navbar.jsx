@@ -7,9 +7,9 @@ const Navbar = () => {
 
     const navigate = useNavigate();
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
 
-        logout();
+        await logout();
 
         navigate("/login");
 
