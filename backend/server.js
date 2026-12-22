@@ -16,29 +16,28 @@ connectDB();
 
 // Middlewares
 
-app.use(cors({
+app.use(
+  cors({
     origin: "http://localhost:5173",
-    credentials: true
-
-}));
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.urlencoded({
-    extended: true
-}));
-
+app.use(
+  express.urlencoded({
+    extended: true,
+  }),
+);
 
 // Home Route
 app.get("/", (req, res) => {
-
-    res.status(200).json({
-        success: true,
-        message: "Support Ticket Management API is running"
-    });
-
+  res.status(200).json({
+    success: true,
+    message: "Support Ticket Management API is running",
+  });
 });
-
 
 // Authentication Routes
 app.use("/api/auth", authRoutes);
@@ -46,31 +45,26 @@ app.use("/api/auth", authRoutes);
 // Ticket Routes
 app.use("/api/tickets", ticketRoutes);
 
-
 // Not Found Route
 app.use((req, res) => {
-
-    res.status(404).json({
-        success: false,
-        message: "API endpoint not found"
-    });
+  res.status(404).json({
+    success: false,
+    message: "API endpoint not found",
+  });
 });
-
 
 // Global Error Handler
 app.use((err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({
-        success: false,
-        message: "Internal Server Error"
-    });
-
+  console.error(err.stack);
+  res.status(500).json({
+    success: false,
+    message: "Internal Server Error",
+  });
 });
-
 
 // Start Server
 
 const PORT = 3000;
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
- });
+  console.log(`Server running on port ${PORT}`);
+});

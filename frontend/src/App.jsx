@@ -10,56 +10,37 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 
 const App = () => {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
 
-    return (
+          <Route path="/register" element={<Register />} />
 
-        <AuthProvider>
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
 
-            <BrowserRouter>
+          <Route
+            path="/tickets/:id"
+            element={
+              <ProtectedRoute>
+                <TicketDetails />
+              </ProtectedRoute>
+            }
+          />
 
-                <Routes>
-
-                    <Route
-                        path="/login"
-                        element={<Login />}
-                    />
-
-                    <Route
-                        path="/register"
-                        element={<Register />}
-                    />
-
-                    <Route
-                        path="/dashboard"
-                        element={
-                            <ProtectedRoute>
-                                <Dashboard />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    <Route
-                        path="/tickets/:id"
-                        element={
-                            <ProtectedRoute>
-                                <TicketDetails />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    <Route
-                        path="/"
-                        element={<Navigate to="/dashboard" replace />}
-                    />
-
-                </Routes>
-
-            </BrowserRouter>
-
-        </AuthProvider>
-
-    );
-
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
 };
 
 export default App;

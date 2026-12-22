@@ -3,17 +3,11 @@ import express from "express";
 import protect from "../middlewares/authMiddleware.js";
 
 import {
-
-    createTicket,
-
-    getTickets,
-
-    getTicketById,
-
-    updateTicket,
-
-    deleteTicket
-
+  createTicket,
+  getTickets,
+  getTicketById,
+  updateTicket,
+  deleteTicket,
 } from "../controllers/ticketController.js";
 
 const router = express.Router();

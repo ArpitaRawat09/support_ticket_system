@@ -3,86 +3,73 @@ import { useParams, useNavigate } from "react-router-dom";
 import api from "../service/api";
 
 const TicketDetails = () => {
+  const { id } = useParams();
 
-    const { id } = useParams();
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
+  const [ticket, setTicket] = useState(null);
 
-    const [ticket, setTicket] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const fetchTicket = async () => {
+      try {
+        const response = await api.get(`/tickets/${id}`);
 
-    useEffect(() => {
+        setTicket(response.data.ticket);
+      } catch (error) {
+        alert(error.response?.data?.message || "Unable to fetch ticket");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-        const fetchTicket = async () => {
+    fetchTicket();
+  }, [id]);
 
-            try {
+  if (loading) return <p>Loading ticket...</p>;
 
-                const response = await api.get(`/tickets/${id}`);
+  if (!ticket) return <p>Ticket not found</p>;
 
-                setTicket(response.data.ticket);
+  return (
+    <div className="details-container">
+      <button onClick={() => navigate("/dashboard")}>Back to Dashboard</button>
 
-            } catch (error) {
+      <h1>Ticket Details</h1>
 
-                alert(
-                    error.response?.data?.message ||
-                    "Unable to fetch ticket"
-                );
+      <p>
+        <strong>Customer:</strong> {ticket.customerName}
+      </p>
 
-            } finally {
+      <p>
+        <strong>Email:</strong> {ticket.customerEmail}
+      </p>
 
-                setLoading(false);
+      <p>
+        <strong>Subject:</strong> {ticket.subject}
+      </p>
 
-            }
+      <p>
+        <strong>Description:</strong> {ticket.description}
+      </p>
 
-        };
+      <p>
+        <strong>Priority:</strong> {ticket.priority}
+      </p>
 
-        fetchTicket();
+      <p>
+        <strong>Status:</strong> {ticket.status}
+      </p>
 
-    }, [id]);
+      <p>
+        <strong>Created:</strong> {new Date(ticket.createdAt).toLocaleString()}
+      </p>
 
-    if (loading) return <p>Loading ticket...</p>;
-
-    if (!ticket) return <p>Ticket not found</p>;
-
-    return (
-
-        <div className="details-container">
-
-            <button onClick={() => navigate("/dashboard")}>
-                Back to Dashboard
-            </button>
-
-            <h1>Ticket Details</h1>
-
-            <p><strong>Customer:</strong> {ticket.customerName}</p>
-
-            <p><strong>Email:</strong> {ticket.customerEmail}</p>
-
-            <p><strong>Subject:</strong> {ticket.subject}</p>
-
-            <p><strong>Description:</strong> {ticket.description}</p>
-
-            <p><strong>Priority:</strong> {ticket.priority}</p>
-
-            <p><strong>Status:</strong> {ticket.status}</p>
-
-            <p>
-                <strong>Created:</strong>
-                {" "}
-                {new Date(ticket.createdAt).toLocaleString()}
-            </p>
-
-            <p>
-                <strong>Updated:</strong>
-                {" "}
-                {new Date(ticket.updatedAt).toLocaleString()}
-            </p>
-
-        </div>
-
-    );
-
+      <p>
+        <strong>Updated:</strong> {new Date(ticket.updatedAt).toLocaleString()}
+      </p>
+    </div>
+  );
 };
 
 export default TicketDetails;

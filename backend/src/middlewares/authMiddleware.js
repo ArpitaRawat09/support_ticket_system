@@ -2,67 +2,49 @@ import jwt from "jsonwebtoken";
 import User from "../models/userModel.js";
 
 const protect = async (req, res, next) => {
+  try {
+    const token = req.cookies?.token;
 
-    try {
+    if (!token) {
+      return res.status(401).json({
+        success: false,
 
-        const token = req.cookies?.token;
-
-        if (!token) {
-
-            return res.status(401).json({
-
-                success: false,
-
-                message: "Not authorized. Please login first."
-
-            });
-
-        }
-
-        // Verify token
-
-        const decoded = jwt.verify(
-
-            token,
-
-            process.env.JWT_SECRET
-
-        );
-
-        // Find logged-in user
-
-        const user = await User.findById(decoded.id).select("-password");
-
-        if (!user) {
-
-            return res.status(401).json({
-
-                success: false,
-
-                message: "User no longer exists"
-
-            });
-
-        }
-
-        // Attach user to request
-
-        req.user = user;
-
-        next();
-
-    } catch (error) {
-
-        return res.status(401).json({
-
-            success: false,
-
-            message: "Invalid or expired token"
-
-        });
-
+        message: "Not authorized. Please login first.",
+      });
     }
 
+    // Verify token
+
+    const decoded = jwt.verify(
+      token,
+
+      process.env.JWT_SECRET,
+    );
+
+    // Find logged-in user
+
+    const user = await User.findById(decoded.id).select("-password");
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+
+        message: "User no longer exists",
+      });
+    }
+
+    // Attach user to request
+
+    req.user = user;
+
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      success: false,
+
+      message: "Invalid or expired token",
+    });
+  }
 };
 
 export default protect;
