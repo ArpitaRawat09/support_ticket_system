@@ -4,7 +4,7 @@ A full-stack support ticket management app. Users can register and log in, then 
 
 ## Features
 
-- Account registration and login with password hashing and JWT authentication
+- Account registration and login with password hashing and JWT authentication in an HttpOnly cookie
 - Ticket dashboard with ticket totals grouped by status
 - Create tickets with customer details, a description, and a priority
 - Filter tickets by status and change a ticket's status
@@ -16,7 +16,7 @@ A full-stack support ticket management app. Users can register and log in, then 
 - **Frontend:** React, React Router, Vite, Axios
 - **Backend:** Node.js, Express
 - **Database:** MongoDB with Mongoose
-- **Authentication:** JSON Web Tokens and bcrypt
+- **Authentication:** JSON Web Tokens, `cookie-parser`, and bcrypt
 
 ## Project structure
 
@@ -27,7 +27,7 @@ A full-stack support ticket management app. Users can register and log in, then 
 │   └── src/
 │       ├── config/          # MongoDB connection
 │       ├── controllers/     # Authentication and ticket handlers
-│       ├── middlewares/     # JWT authentication middleware
+│       ├── middlewares/     # Cookie-based JWT authentication middleware
 │       ├── models/          # User and ticket schemas
 │       ├── routes/          # API routes
 │       └── scripts/         # Utility scripts
@@ -91,11 +91,11 @@ Open the Vite URL shown in the terminal (by default, `http://localhost:5173`). R
 | `/tickets/:id` | Authenticated | View a ticket's details |
 | `/` | Redirect | Redirects to the dashboard |
 
-The frontend stores the JWT and current user in browser `localStorage`. Logging out removes them.
+The backend sends the JWT in an `HttpOnly`, `SameSite=Lax` cookie, so frontend JavaScript cannot read the token. The cookie is marked `Secure` when `NODE_ENV=production`. The frontend stores only the current user's profile in `localStorage`. Logging out calls the API to clear the authentication cookie and removes the saved profile.
 
 ## API
 
-The API base path is `http://localhost:3000/api`. Protected ticket endpoints require an `Authorization: Bearer <token>` header.
+The API base path is `http://localhost:3000/api`. The frontend sends requests with credentials enabled. After registration or login, the backend sets the JWT cookie; protected ticket endpoints use this cookie for authentication rather than an `Authorization` header.
 
 ### Authentication
 
@@ -103,8 +103,9 @@ The API base path is `http://localhost:3000/api`. Protected ticket endpoints req
 | --- | --- | --- |
 | `POST` | `/auth/register` | Register with `name`, `email`, and `password` |
 | `POST` | `/auth/login` | Sign in with `email` and `password` |
+| `POST` | `/auth/logout` | Clear the authentication cookie |
 
-Passwords must be at least six characters. Successful authentication responses include a JWT and the user's `id`, `name`, and `email`.
+Passwords must be at least six characters. Successful registration and login responses include the user's `id`, `name`, and `email`; the JWT is set in the HttpOnly cookie and is not included in the response body.
 
 ### Tickets
 
